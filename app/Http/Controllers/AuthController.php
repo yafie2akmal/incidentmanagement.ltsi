@@ -32,12 +32,14 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect('/incidents');
+            // PERUBAHAN: Tambahkan notifikasi sukses saat berhasil login
+            return redirect('/incidents')->with('success', 'Anda berhasil login, Selamat datang!');
         }
 
-        return redirect('/dashboard')->withErrors([
-            'login' => 'Email atau password salah.',
-        ]);
+        // PERUBAHAN: Kembali ke halaman login (bukan dashboard) dengan pesan error spesifik
+        return back()->withErrors([
+            'login' => 'Email Address atau Password anda salah.',
+        ])->withInput($request->only('email')); // Menyimpan inputan email agar tidak perlu ketik ulang
     }
 
 

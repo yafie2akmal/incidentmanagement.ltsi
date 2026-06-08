@@ -35,12 +35,6 @@
                     <label class="form-check-label">Major Incident</label>
                 </div>
             </div>
-            <div class="col">
-                <div class="form-check">
-                    <input type="checkbox" name="sla_breached" value="1" class="form-check-input">
-                    <label class="form-check-label">SLA Breached</label>
-                </div>
-            </div>
         </div>
 
         {{-- Date & Time --}}
@@ -51,7 +45,8 @@
             </div>
             <div class="col">
                 <label class="form-label">Incident Time</label>
-                <input type="time" name="incident_time" class="form-control">
+                {{-- Menambahkan step="1" agar input waktu lebih presisi --}}
+                <input type="time" name="incident_time" class="form-control" step="1">
             </div>
         </div>
 
@@ -82,27 +77,15 @@
             <input type="text" id="manual_subcategory" name="manual_subcategory" class="form-control" placeholder="Enter subcategory manually">
         </div>
 
-        <!-- {{-- Service Impacted --}}
-        <div class="mb-3">
-            <label class="form-label">IT Service Impacted</label>
-            <select name="service_impacted" class="form-control">
-                <option>Network</option>
-                <option>Email</option>
-                <option>Application</option>
-                <option>Security</option>
-                <option>Other</option>
-            </select>
-        </div> -->
-
         {{-- Priority --}}
         <div class="mb-3">
             <label class="form-label">Priority *</label>
             <select class="form-control" name="priority" required>
                 <option value="">Select Priority</option>
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
-                <option>Critical</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
             </select>
         </div>
 
@@ -110,10 +93,11 @@
         <div class="mb-3">
             <label class="form-label">State *</label>
             <select class="form-control" name="state" required>
-                <option>New</option>
-                <option>In Progress</option>
-                <option>Resolved</option>
-                <option>Closed</option>
+                {{-- value diubah menjadi "New" agar sesuai dengan IncidentController@store --}}
+                <option value="New">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
             </select>
         </div>
 
@@ -156,16 +140,13 @@ function toggleManualInput(show) {
 categoryEl.addEventListener('change', function () {
     const val = this.value;
     
-    // Reset Subcategory
     subcategoryEl.innerHTML = '<option value="">Select subcategory</option>';
     
     if (val === 'Other') {
-        // Jika Category Other: Sembunyikan dropdown sub, munculkan input manual
         subWrapper.style.display = 'none';
         subcategoryEl.required = false;
         toggleManualInput(true);
     } else {
-        // Jika Category Normal: Munculkan dropdown sub, sembunyikan input manual
         subWrapper.style.display = 'block';
         subcategoryEl.disabled = true;
         toggleManualInput(false);
@@ -184,7 +165,6 @@ categoryEl.addEventListener('change', function () {
 });
 
 subcategoryEl.addEventListener('change', function() {
-    // Jika di dalam subcategory dipilih 'Other'
     if (this.value === 'Other') {
         toggleManualInput(true);
     } else if (categoryEl.value !== 'Other') {

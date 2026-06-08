@@ -19,7 +19,7 @@ return new class extends Migration {
             $table->string('location')->nullable();
 
             $table->boolean('is_major')->default(false);
-            $table->boolean('sla_breached')->default(false);
+            // $table->boolean('sla_breached')->default(false);
 
             $table->date('incident_date')->nullable();
             $table->time('incident_time')->nullable();
